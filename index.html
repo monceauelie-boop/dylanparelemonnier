@@ -1280,6 +1280,11 @@ window.SITE_DATA = {
 
   /* ---------- Contenu de la page (relancé à chaque changement de page) ---------- */
   function initPage() {
+    /* Nettoyage des animations de la page précédente, toujours avant d'afficher le nouveau contenu */
+    if (animations) {
+      if (mm) { mm.revert(); mm = null; }
+      ST.getAll().forEach(function (t) { var an = t.animation; if (an) an.progress(1); t.kill(); });
+    }
     document.querySelectorAll("[data-social]").forEach(function (a) { var url = C[a.getAttribute("data-social")]; if (url) a.href = url; });
     /* Dossier de sponsoring : PDF fabriqué dans le navigateur à partir des pages du lecteur (aucun fichier à part) */
     document.querySelectorAll("[data-dossier]").forEach(function (a) {
@@ -1628,8 +1633,6 @@ window.SITE_DATA = {
     /* Animations */
     var zone = document.querySelector(".piste-zone");
     if (!animations) { if (zone) zone.classList.add("libre"); return; }
-    ST.getAll().forEach(function (t) { t.kill(); });
-    if (mm) mm.revert();
     mm = gsap.matchMedia();
     window.SITE_REVEAL();
     gsap.utils.toArray("[data-titre]").forEach(function (el) {
