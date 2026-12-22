@@ -164,7 +164,7 @@ with sync_playwright() as pw:
     for p,cles in(('index',['titres','piste']),('palmares',['titres'])):
         for s,h in lire(p,['[data-rendu="%s"]'%k for k in cles]).items(): poser(p,re.escape(s[1:-1]),h)
     for s,h in lire('palmares',['.ring-filtres','.ring-combat','.ring-frise']).items(): poser('palmares','class="%s"'%s[1:],h)
-    g.goto(B+'/calendrier#passes'); g.wait_for_timeout(900); poser('calendrier','data-rendu="calendrier"','<p class="intro">Le prochain combat sera annoncé très bientôt.</p>'+'<div class="lecture-seule">'+g.locator('[data-rendu="calendrier"]').inner_html()+'</div>')
+    g.goto(B+'/calendrier#passes'); g.wait_for_timeout(900); poser('calendrier','data-rendu="calendrier"','<p class="intro">Le prochain combat sera annoncé très bientôt.</p>'+'<div class="lecture-seule"><h2>Combats passés de Dylan Paré Lemonnier</h2>'+g.locator('[data-rendu="calendrier"]').inner_html()+'</div>')
     for s,h in lire('boutique',['[data-rendu="produits"]']).items(): poser('boutique',re.escape(s[1:-1]),h)
     # image de partage 1200 x 630
     k=nav.new_context(reduced_motion='reduce',viewport={'width':1200,'height':630}); g=k.new_page(); k.route('**/*',lambda r:r.continue_() if r.request.url.startswith(B) else r.abort()); g.goto(B+'/'); g.add_style_tag(content='.header,.dock,.rail,.cookies,.progress,.hero--ring .btns{display:none!important}.hr-grille{padding-top:26px!important;padding-bottom:34px!important}.hr-dylan{top:5svh!important}'); g.wait_for_timeout(900); g.screenshot(path=RAC+'/assets/img/partage.jpg',type='jpeg',quality=86)
